@@ -1,0 +1,467 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0d0d20 100%);
+            font-family: 'Cinzel', serif;
+            color: #f0e6d3;
+            overflow-x: hidden;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.8) 0%, transparent 70%);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+            25% { transform: translateY(-30px) translateX(10px) scale(1.1); opacity: 0.6; }
+            50% { transform: translateY(-50px) translateX(-5px) scale(0.9); opacity: 0.4; }
+            75% { transform: translateY(-20px) translateX(-10px) scale(1.05); opacity: 0.5; }
+        }
+
+        /* Glowing orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        .glow-orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #d4af37 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+        }
+
+        .glow-orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #9333ea 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Countdown section */
+        .countdown-section {
+            text-align: center;
+            transition: all 1s ease;
+        }
+
+        .countdown-section.hidden {
+            opacity: 0;
+            transform: translateY(-50px);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 40px rgba(212, 175, 55, 0.5);
+            margin-bottom: 10px;
+            animation: fade-in 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: rgba(240, 230, 211, 0.7);
+            margin-bottom: 40px;
+            animation: fade-in 1s ease-out 0.3s both;
+        }
+
+        /* Clock display */
+        .clock-container {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.6) 0%, rgba(10, 10, 30, 0.8) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 40px 60px;
+            box-shadow: 0 0 80px rgba(212, 175, 55, 0.15), inset 0 1px 0 rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(20px);
+            animation: scale-in 0.6s ease-out;
+        }
+
+        .clock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .digits {
+            display: flex;
+            gap: 5px;
+        }
+
+        .digit {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 40px rgba(212, 175, 55, 0.5), 0 0 60px rgba(212, 175, 55, 0.3);
+            min-width: 0.7em;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .digit.flip {
+            animation: digit-flip 0.6s ease-in-out;
+        }
+
+        @keyframes digit-flip {
+            0% { transform: rotateX(0deg); }
+            50% { transform: rotateX(-90deg); }
+            100% { transform: rotateX(0deg); }
+        }
+
+        .separator {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .unit-label {
+            font-size: 0.9rem;
+            color: rgba(240, 230, 211, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+
+        /* Love message */
+        .love-message {
+            margin-top: 40px;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: rgba(212, 175, 55, 0.8);
+            animation: fade-in 1s ease-out 0.6s both;
+        }
+
+        .heart {
+            color: #ff6b9d;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Preview button */
+        .preview-btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50px;
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fade-in 1s ease-out 0.9s both;
+        }
+
+        .preview-btn:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.2) 100%);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Celebration section */
+        .celebration-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .celebration-section.active {
+            display: flex;
+        }
+
+        /* Fireworks canvas */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 101;
+        }
+
+        /* Happy New Year message */
+        .new-year-message {
+            position: relative;
+            z-index: 102;
+            text-align: center;
+            padding: 20px;
+            transition: all 1s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .new-year-message.moved-up {
+            min-height: auto;
+            padding-top: 60px;
+            padding-bottom: 30px;
+        }
+
+        .emoji-top {
+            font-size: clamp(3rem, 8vw, 5rem);
+            animation: bounce 0.6s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .happy-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 6vw, 4rem);
+            background: linear-gradient(135deg, #8b6914 0%, #d4af37 50%, #f4d775 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
+            animation: scale-in 0.8s ease-out;
+        }
+
+        .year-text {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #8b6914 0%, #d4af37 50%, #f4d775 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.8));
+            animation: scale-in 0.8s ease-out 0.2s both;
+        }
+
+        .new-year-message.moved-up .year-text {
+            font-size: clamp(2rem, 8vw, 5rem);
+        }
+
+        .personal-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #ff6b9d;
+            margin-top: 20px;
+            animation: fade-in 1s ease-out 0.6s both;
+        }
+
+        /* Photo slider section */
+        .slider-section {
+            position: relative;
+            z-index: 102;
+            padding: 40px 20px;
+            display: none;
+            animation: fade-in 1s ease-out;
+        }
+
+        .slider-section.active {
+            display: block;
+        }
+
+        .slider-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .slide {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.8) 0%, rgba(10, 10, 30, 0.9) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            display: none;
+            animation: slide-in 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slide-in {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+       /* FIX IMAGE OVERFLOW — KEEP DESIGN SAME */
+            .slide-image {
+                width: 100%;
+                max-width: 300px;
+                height: 250px;
+
+                /* object-fit: cover; */
+                object-position: center;
+
+                border-radius: 15px;
+                margin: 0 auto 30px auto;
+                display: block;
+
+                overflow: hidden;
+            }
+
+            /* Extra safety: prevent slide from overflowing */
+            .slide {
+                overflow: hidden;
+            }
+
+
+        .slide-quote {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: #d4af37;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .slide-message {
+            font-size: 1.1rem;
+            color: rgba(240, 230, 211, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Slider navigation */
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Footer love note */
+        .love-footer {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 102;
+        }
+
+        .love-footer p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: rgba(212, 175, 55, 0.8);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 103;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Animations */
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scale-in {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .clock-container {
+                padding: 25px 20px;
+            }
+            .separator {
+                display: none;
+            }
+            .clock {
+                gap: 20px;
+            }
+        }
+    
